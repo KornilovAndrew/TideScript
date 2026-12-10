@@ -1,7 +1,7 @@
 use std::fs;
 use std::path::Path;
 
-const MAIN_TD: &str = include_str!("../templates/main.td");
+const MAIN_TIDE: &str = include_str!("../templates/main.tide");
 const REEF_TOML: &str = include_str!("../templates/reef.toml");
 
 pub fn run(name: &str) {
@@ -24,8 +24,8 @@ pub fn run(name: &str) {
         return;
     }
 
-    if let Err(e) = fs::write(src_dir.join("main.td"), MAIN_TD) {
-        eprintln!("Error creating main.td: {}", e);
+    if let Err(e) = fs::write(src_dir.join("main.tide"), MAIN_TIDE) {
+        eprintln!("Error creating main.tide: {}", e);
         return;
     }
 }
