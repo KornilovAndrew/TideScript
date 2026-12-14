@@ -6,7 +6,10 @@ pub fn generate(program: Vec<Stmt>) -> String {
     for stmt in program {
         match stmt {
             Stmt::VarDecl { name, value} => {
-                let val_str = eval_bool(value);
+                let val_str = match value {
+                    Expr::Number(n) => n.to_string(),
+                    _ => eval_bool(value),
+                };
                 output.push_str(&format!("{}={}\n", name, val_str));
             }
 

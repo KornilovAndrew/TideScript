@@ -11,7 +11,7 @@ pub fn parser() -> impl Parser<Token, Vec<Stmt>, Error = Simple<Token>> + Clone 
         Token::Identifier(name) => Expr::Identifier(name),
     };
 
-    let var_decl = just(Token::BoolType)
+    let var_decl = just(Token::BoolType).or(just(Token::IntType))
         .ignore_then(select! { Token::Identifier(name) => name })
         .then_ignore(just(Token::Equals))
         .then(expr.clone())
