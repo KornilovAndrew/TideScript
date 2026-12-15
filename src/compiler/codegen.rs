@@ -5,9 +5,19 @@ pub fn generate(program: Vec<Stmt>) -> String {
 
     for stmt in program {
         match stmt {
-            Stmt::VarDecl { name, value} => {
-                let val_str = match value {
-                    Expr::Number(n) => n.to_string(),
+            Stmt::VarDecl { type_name ,name, value} => {
+                let val_str = match &value {
+                    Expr::Number(n) => {
+                        if type_name == "int8" {
+                            if *n < -128 || *n > 127 {
+                                output.push_str(&format!("echo \"Error: The value {} cannot be stored in an int8\"\n", n));
+                                return output;
+                            }
+                        }
+
+                        n.to_string()
+                    }
+
                     _ => eval_bool(value),
                 };
                 output.push_str(&format!("{}={}\n", name, val_str));
