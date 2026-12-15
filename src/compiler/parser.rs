@@ -11,12 +11,16 @@ pub fn parser() -> impl Parser<Token, Vec<Stmt>, Error = Simple<Token>> + Clone 
         Token::Identifier(name) => Expr::Identifier(name),
     };
 
-    let var_decl = just(Token::BoolType).or(just(Token::IntType))
-        .ignore_then(select! { Token::Identifier(name) => name })
+    let type_parser = just(Token::BoolType).map(|_| "bool".to_string())
+        .or(just(Token::IntType).map(|_| "int".to_string()))
+        .or(just(Token::Int8Type).map(|_| "int8".to_string()));
+
+    let var_decl = type_parser.clone()
+        .then(select! { Token::Identifier(name) => name })
         .then_ignore(just(Token::Equals))
         .then(expr.clone())
         .then_ignore(just(Token::Semicolon))
-        .map(|(name, value)| Stmt::VarDecl { name, value });
+        .map(|((type_name, name), value)| Stmt::VarDecl { type_name, name, value });
 
     let print_stmt = just(Token::Print)
         .ignore_then(just(Token::LParen))

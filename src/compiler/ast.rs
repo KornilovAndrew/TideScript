@@ -1,6 +1,7 @@
 #[derive(Debug, Clone)]
 pub enum Stmt {
     VarDecl {
+        type_name: String,
         name: String,
         value: Expr,
     },
