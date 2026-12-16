@@ -13,6 +13,13 @@ pub fn generate(program: Vec<Stmt>) -> String {
                                 output.push_str(&format!("echo \"Error: The value {} cannot be stored in an int8\"\n", n));
                                 return output;
                             }
+                        } else {
+                            if type_name == "int16" {
+                                if *n < -32768 || *n > 32767 {
+                                    output.push_str(&format!("echo \"Error: The value {} cannot be stored in an int16\"\n", n));
+                                    return output;
+                                }
+                            }
                         }
 
                         n.to_string()
