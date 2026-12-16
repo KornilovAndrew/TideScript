@@ -13,7 +13,8 @@ pub fn parser() -> impl Parser<Token, Vec<Stmt>, Error = Simple<Token>> + Clone 
 
     let type_parser = just(Token::BoolType).map(|_| "bool".to_string())
         .or(just(Token::IntType).map(|_| "int".to_string()))
-        .or(just(Token::Int8Type).map(|_| "int8".to_string()));
+        .or(just(Token::Int8Type).map(|_| "int8".to_string()))
+        .or(just(Token::Int16Type).map(|_| "int16".to_string()));
 
     let var_decl = type_parser.clone()
         .then(select! { Token::Identifier(name) => name })
