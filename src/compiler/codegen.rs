@@ -33,6 +33,11 @@ pub fn generate(program: Vec<Stmt>) -> String {
                                 output.push_str(&format!("echo \"Error: The value {} cannot be stored in an uint\"\n", n));
                                 return output;
                             }
+                        } else if type_name == "uint16" {
+                            if *n < 0 || *n > 65535 {
+                                output.push_str(&format!("echo \"Error: The value {} cannot be stored in an uint\"\n", n));
+                                return output;
+                            }
                         }
 
                         n.to_string()
