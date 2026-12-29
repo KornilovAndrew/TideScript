@@ -8,6 +8,8 @@ pub enum Token {
     // Types
     #[token("bool")]
     BoolType,
+    #[token("uint32")]
+    UInt32Type,
     #[token("uint16")]
     UInt16Type,
     #[token("uint8")]
