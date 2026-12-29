@@ -32,7 +32,7 @@ pub enum Token {
     #[token("=")]
     Equals,
 
-    #[regex(r"[0-9]+", |lex| lex.slice().parse::<i64>().ok())]
+    #[regex(r"-?[0-9]+", |lex| lex.slice().parse::<i64>().ok())]
     Number(i64),
 
     #[regex(r#""([^"\\]|\\.)*""#, |lex| {
