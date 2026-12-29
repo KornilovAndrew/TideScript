@@ -12,6 +12,7 @@ pub fn parser() -> impl Parser<Token, Vec<Stmt>, Error = Simple<Token>> + Clone 
     };
 
     let type_parser = just(Token::BoolType).map(|_| "bool".to_string())
+        .or(just(Token::UInt16Type).map(|_| "uint16".to_string()))
         .or(just(Token::UInt8Type).map(|_| "uint8".to_string()))
         .or(just(Token::UIntType).map(|_| "uint".to_string()))
         .or(just(Token::IntType).map(|_| "int".to_string()))
